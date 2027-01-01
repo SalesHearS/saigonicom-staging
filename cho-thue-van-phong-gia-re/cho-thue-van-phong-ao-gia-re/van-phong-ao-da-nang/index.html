@@ -104,13 +104,13 @@ section{padding:44px 0;border-top:1px solid var(--line)}
 .lead-person .arch{background:#EDEEF0;border-radius:200px 200px 10px 10px;height:160px;position:relative;overflow:hidden}
 .lead-person img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:none}
 .lead-person figcaption b{display:block;font-size:18px}
-.lead-person figcaption span{display:block;color:var(--muted)}
+.lead-person figcaption>span{display:block;color:var(--muted)}
 .lead-person figcaption a{font-weight:600;color:var(--accent-text);text-decoration:none}
 .team p.intro{margin:0 0 16px;color:var(--muted)}
 .crew{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;list-style:none;margin:0;padding:0}
 .crew .face{aspect-ratio:3/4;background:#EDEEF0;border-radius:999px 999px 8px 8px;overflow:hidden;position:relative}
-.crew img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:auto;max-width:none}
-.crew .tall img{width:160%}
+.crew img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}
+.crew .tall img{object-position:50% 8%}
 /* hoi dap */
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:600;font-size:17px;position:relative}
