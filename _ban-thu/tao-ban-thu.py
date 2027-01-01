@@ -79,3 +79,11 @@ js = js.replace(anchor, '    if (cfg.banThu) {\n'
     '      return;\n    }\n' + anchor, 1)
 open(sf, "w", encoding="utf-8").write(js)
 print("Đã xử lý", pages, "trang")
+
+# 3. Trang thiết kế mới chỉ có trên bản thử: dựng lại sau khi chép (ghi đè bản chép từ web chính).
+import runpy
+for gen in ["tao-trang-da-nang.py"]:
+    g = os.path.join(dst, "thiet-ke-trang-chu", "_nguon", gen)
+    if os.path.exists(g):
+        sys.argv = [g, dst]
+        runpy.run_path(g, run_name="__main__")

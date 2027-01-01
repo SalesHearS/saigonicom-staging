@@ -4,9 +4,10 @@
 <body><p id="t"></p><iframe id="f"></iframe>
 <script>
 var q=new URLSearchParams(location.search),u=q.get('u')||'a/',w=parseInt(q.get('w')||'375',10),h=parseInt(q.get('h')||'812',10);
-var ok=/^https:\/\/saigonicom\.vn\//.test(u)||/^(a|b)\/$/.test(u);
+var DN='../cho-thue-van-phong-gia-re/cho-thue-van-phong-ao-gia-re/van-phong-ao-da-nang/';if(u==='dn')u=DN;
+var ok=/^https:\/\/saigonicom\.vn\//.test(u)||/^(a|b)\/$/.test(u)||u===DN;
 if(!ok){u='a/';}
-if(/^(a|b)\/$/.test(u)){u+='?t='+Date.now();}
+if(/^(a|b)\/$/.test(u)||u===DN){u+='?t='+Date.now();}
 var f=document.getElementById('f');f.src=u;f.style.width=w+'px';f.style.height=h+'px';
 document.getElementById('t').textContent=u+' ở '+w+'px';
 </script></body></html>
