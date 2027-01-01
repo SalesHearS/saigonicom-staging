@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<title>Khung xem theo cỡ màn hình</title>
+<style>body{margin:0;background:#2b2f33;font:14px system-ui;color:#fff}p{margin:8px 12px}iframe{display:block;margin:0 auto;border:0;background:#fff}</style></head>
+<body><p id="t"></p><iframe id="f"></iframe>
+<script>
+var q=new URLSearchParams(location.search),u=q.get('u')||'a/',w=parseInt(q.get('w')||'375',10),h=parseInt(q.get('h')||'812',10);
+var ok=/^https:\/\/saigonicom\.vn\//.test(u)||/^(a|b)\/$/.test(u);
+if(!ok){u='a/';}
+var f=document.getElementById('f');f.src=u;f.style.width=w+'px';f.style.height=h+'px';
+document.getElementById('t').textContent=u+' ở '+w+'px';
+</script></body></html>

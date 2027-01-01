@@ -10,3 +10,6 @@ Bản thử dùng để xem thay đổi trước khi đưa lên saigonicom.vn:
 
 Khác với web chính: không CNAME, không tệp xác minh Search Console, không sitemap; mọi trang gắn noindex;
 không GTM/GA4/Google Ads; form không gửi đi đâu; có dải chữ "BẢN THỬ" ở cuối màn hình.
+
+Thư mục `thiet-ke-trang-chu/` chứa 2 bản thiết kế thử trang chủ (A tinh gọn, B ấm áp), tạo bằng `_nguon/tao-trang.py`.
+`tao-ban-thu.py` giữ nguyên thư mục này khi dựng lại bản thử.

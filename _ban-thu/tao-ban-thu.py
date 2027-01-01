@@ -14,7 +14,7 @@ Bản thử khác web chính ở những điểm sau:
 import os, re, shutil, sys
 
 src, dst = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-KEEP_IN_DST = {".git", "_ban-thu", "README.md", "robots.txt"}
+KEEP_IN_DST = {".git", "_ban-thu", "README.md", "robots.txt", "thiet-ke-trang-chu"}
 SKIP_FROM_SRC = {".git", "CNAME", "sitemap.xml", "README.md", "robots.txt"}
 
 # 1. Xóa bản cũ (trừ .git và thư mục công cụ), chép bản mới.
@@ -42,7 +42,7 @@ ABS_A = re.compile(r"(<a\b[^>]*?\shref=\")https?://(?:www\.)?saigonicom\.vn/([^\
 
 pages = 0
 for root, dirs, files in os.walk(dst):
-    dirs[:] = [x for x in dirs if x not in (".git", "_ban-thu")]
+    dirs[:] = [x for x in dirs if x not in (".git", "_ban-thu", "thiet-ke-trang-chu")]
     for f in files:
         if not f.endswith(".html"):
             continue
