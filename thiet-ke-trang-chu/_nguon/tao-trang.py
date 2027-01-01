@@ -45,7 +45,7 @@ def header(cls_extra=""):
 def sticky_bar():
     return f"""<div class="mbar" role="navigation" aria-label="Liên hệ nhanh">
 <a class="mbar-zalo" href="{nd.ZALO}">{icon("chat")}Nhắn Zalo</a>
-<a class="mbar-call" href="{nd.TEL}">{icon("phone")}Gọi {nd.PHONE}</a></div>"""
+<a class="mbar-call" href="{nd.TEL}">{icon("phone")}Gọi ngay</a></div>"""
 
 def price_value(p):
     if p["price"]:
@@ -104,6 +104,7 @@ mark.miss{background:#FFF3B0;color:#6B4E00;padding:0 .25em;border-radius:3px;fon
 .head-phone small{display:block;font-size:12px;color:var(--muted);line-height:1.2}.head-phone b{font-size:18px;line-height:1.2;white-space:nowrap}
 .mnav{display:none}
 .mbar{display:none}
+.mbar.off{transform:translateY(110%)}.mbar{transition:transform .2s}
 .lead{display:grid;gap:14px}
 .lead label{display:grid;gap:6px;font-size:15px;font-weight:500}
 .lead input,.lead select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #C9CDD2;border-radius:8px;background:#fff;color:var(--ink);width:100%}
@@ -122,7 +123,7 @@ mark.miss{background:#FFF3B0;color:#6B4E00;padding:0 .25em;border-radius:3px;fon
 .foot-offices{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px;font-size:14px;line-height:1.55}
 .copy{margin:32px 0 0;font-size:13px;color:#B9AFA6}
 @media (max-width:1180px){.main-nav,.head-phone small{display:none}
- .mnav{display:block;margin-left:auto}.mnav summary{list-style:none;cursor:pointer;padding:10px;border-radius:8px}
+ .mnav{display:block;margin-left:4px}.mnav summary{list-style:none;cursor:pointer;padding:10px;border-radius:8px}
  .mnav summary::-webkit-details-marker{display:none}
  .mnav[open]>nav,.mnav[open]>.mnav-top{display:block}
  .mnav-list,.mnav-top{display:none;position:absolute;left:0;right:0;background:#fff}
@@ -229,16 +230,16 @@ section{padding:88px 0}
 .end{padding:72px 0;text-align:center;border-top:1px solid var(--line)}
 .end h2{font-size:34px;margin-bottom:12px}.end p{color:var(--muted);margin:0 0 28px}
 .end .cta-row{justify-content:center}
-@media (max-width:1180px){.hero h1{font-size:40px}.prices{grid-template-columns:1fr 1fr 1fr}}
-@media (max-width:960px){.hero-grid,.team-grid,.two{grid-template-columns:1fr}.hero-photo{max-width:480px;aspect-ratio:1/1}
+@media (max-width:1180px){.hero h1{font-size:40px}.hero-grid{grid-template-columns:1fr 300px;gap:40px}}
+@media (max-width:960px){.hero-grid,.team-grid,.two{grid-template-columns:1fr}.hero-photo{max-width:420px;aspect-ratio:1/1}
  .steps{grid-template-columns:1fr 1fr}.quotes{grid-template-columns:1fr}}
 @media (max-width:760px){
  section{padding:56px 0}.hero{padding:28px 0 40px}
  .hero h1{font-size:30px}.hero .lede{font-size:17px;margin-bottom:20px}
- .prices{grid-template-columns:1fr;border:0}.prices li{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:10px 0;display:flex;justify-content:space-between;align-items:baseline}
+ .prices{grid-template-columns:1fr;border:0}.prices li{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:10px 0;display:flex;gap:12px;align-items:baseline}.prices li small{flex:1}.prices b{font-size:20px}
  .prices li small{display:inline}
  .cta-row{gap:16px}.cta-row .btn{width:100%;justify-content:center}
- .hero-photo{display:none}
+ .hero-photo{aspect-ratio:16/11;max-width:none;margin-top:8px}.hero-photo img{height:100%}.hero-grid{gap:28px}
  .sec-head{display:block;margin-bottom:24px}.sec-head h2{font-size:26px;margin-bottom:8px}
  .price-table thead{display:none}.price-table tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:16px 0}
  .price-table td{border:0;padding:0}.price-table td:first-child{width:auto;grid-column:1/-1}
@@ -325,6 +326,8 @@ def page_a():
 </main>
 {footer()}
 {sticky_bar()}
+<script>(function(){{var b=document.querySelector('.mbar'),c=document.querySelector('.hero .cta-row');if(!b||!c||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){{b.classList.toggle('off',e[0].isIntersecting)}}).observe(c)}})();</script>
 </body></html>"""
     return head("Thiết kế A: tinh gọn | SAIGONICOM", COMMON_CSS + CSS_A, ("b", "thiết kế B")) + body
 
@@ -510,6 +513,8 @@ def page_b():
 </main>
 {footer()}
 {sticky_bar()}
+<script>(function(){{var b=document.querySelector('.mbar'),c=document.querySelector('.hero .cta-row');if(!b||!c||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){{b.classList.toggle('off',e[0].isIntersecting)}}).observe(c)}})();</script>
 </body></html>"""
     return head("Thiết kế B: ấm áp, đội ngũ thật | SAIGONICOM", COMMON_CSS + CSS_B, ("a", "thiết kế A")) + body
 
