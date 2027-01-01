@@ -85,8 +85,8 @@ GALLERY = [
 ]
 MAP = "https://www.google.com/maps?q=111+L%C3%BD+T%E1%BB%B1+Tr%E1%BB%8Dng%2C+H%E1%BA%A3i+Ch%C3%A2u%2C+%C4%90%C3%A0+N%E1%BA%B5ng"
 CREW = ["ctv1", "c7750", "ctv3", "c7788", "ctv2", "c7590"]
-NAV = [("Thành lập công ty tại Đà Nẵng", "thanh-lap-cong-ty/dich-vu-thanh-lap-cong-ty-tai-da-nang/"),
-       ("Kế toán thuế tại Đà Nẵng", "ke-toan-khai-bao-thue/dich-vu-ke-toan-thue-tai-da-nang/"),
+NAV = [("Thành lập công ty tại Đà Nẵng", "dich-vu-thanh-lap-cong-ty-tai-da-nang/"),
+       ("Kế toán thuế tại Đà Nẵng", "dich-vu-ke-toan-thue-tai-da-nang/"),
        ("Văn phòng ảo TP.HCM", "cho-thue-van-phong-gia-re/cho-thue-van-phong-ao-gia-re/")]
 
 SCHEMA = {"@context": "https://schema.org", "@graph": [
