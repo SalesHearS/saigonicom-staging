@@ -1,0 +1,5 @@
+# Bản thử của saigonicom.vn: không cho máy tìm kiếm đọc.
+# Lưu ý: tệp này chỉ có tác dụng ở gốc tên miền; việc chặn lập chỉ mục chính là thẻ
+# <meta name="robots" content="noindex, nofollow"> đã gắn trên mọi trang.
+User-agent: *
+Disallow: /
