@@ -52,7 +52,7 @@ NOT_FIT = [
     "Người cần chỗ ngồi làm việc hằng ngày tại Đà Nẵng.",
 ]
 STEPS = [
-    ("Liên hệ", f"Nhắn Zalo, gọi {nd.PHONE} hoặc để lại thông tin ở form cuối trang."),
+    ("Liên hệ", f"Nhắn Zalo, gọi <span class=\"nw\">{nd.PHONE}</span> hoặc để lại thông tin ở form cuối trang."),
     ("Nhận tư vấn và báo giá", "SAIGONICOM hỏi nhu cầu, kiểm tra ngành nghề và gửi báo giá."),
     ("Ký hợp đồng", "Hai bên ký hợp đồng thuê địa chỉ."),
     ("Làm hồ sơ", "Anh/chị tự nộp hồ sơ, hoặc để SAIGONICOM làm thủ tục đăng ký, đổi địa chỉ, mở chi nhánh."),
@@ -112,7 +112,7 @@ CSS = """
 :root{--ink:#1F2328;--muted:#59636E;--line:#E3E6EA;--soft:#F5F6F7;--accent:#E8620C;--accent-text:#B84A06;--btn:#C4500A;--warn:#8A5A00;--warn-bg:#FFF7E6}
 *,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
 body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:#fff}
-img{max-width:100%;height:auto;display:block}a{color:inherit}
+img{max-width:100%;height:auto;display:block}a{color:inherit}.nw{white-space:nowrap}
 h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .ic{width:22px;height:22px;flex:none}
@@ -371,7 +371,7 @@ def page():
 
 <section id="doi-ngu"><div class="wrap team">
 <figure class="lead-person"><div class="arch"><img src="{IMG}nguyet.webp" alt="Đoàn Thị Ánh Nguyệt, Giám đốc SAIGONICOM" loading="lazy" decoding="async"></div>
-<figcaption><b>Đoàn Thị Ánh Nguyệt</b><span>Giám đốc SAIGONICOM</span><a href="{nd.TEL}">Zalo, hotline {nd.PHONE}</a></figcaption></figure>
+<figcaption><b>Đoàn Thị Ánh Nguyệt</b><span>Giám đốc SAIGONICOM</span><a href="{nd.TEL}">Zalo, hotline <span class="nw">{nd.PHONE}</span></a></figcaption></figure>
 <div><h2 class="sec-title">Người làm hồ sơ cho anh/chị</h2>
 <p class="intro">Anh/chị trao đổi trực tiếp với chị Nguyệt và đội ngũ SAIGONICOM qua Zalo hoặc điện thoại, từ lúc báo giá đến khi ký hợp đồng và làm hồ sơ.</p>
 <ul class="crew">{crew}</ul></div>
@@ -385,7 +385,7 @@ def page():
 <section id="bao-gia"><div class="wrap form-wrap">
 <div class="form-side"><h2 class="sec-title">Nhận báo giá văn phòng ảo Đà Nẵng</h2>
 <p class="sec-sub">Để lại họ tên và số điện thoại, SAIGONICOM gọi lại tư vấn và gửi báo giá trong giờ làm việc.</p>
-<p>Cần nhanh hơn? <a href="{nd.ZALO}">Nhắn Zalo</a> hoặc gọi <a href="{nd.TEL}">{nd.PHONE}</a>.</p></div>
+<p>Cần nhanh hơn? <a href="{nd.ZALO}">Nhắn Zalo</a> hoặc gọi <a class="nw" href="{nd.TEL}">{nd.PHONE}</a>.</p></div>
 <div class="form-box" data-hide-bar>
 <form class="lead" action="mailto:saigonicom@gmail.com" method="post" enctype="text/plain" novalidate>
 <label>Họ tên<input name="ho-ten" autocomplete="name" aria-label="Họ tên" required aria-required="true"></label>
