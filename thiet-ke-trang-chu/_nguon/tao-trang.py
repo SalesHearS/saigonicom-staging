@@ -81,7 +81,7 @@ def news_list():
     return "".join(f'<li><a href="{R}{u}">{e(t)}</a><time>{nd.NEWS_DATE}</time></li>' for t, u in nd.NEWS)
 
 COMMON_CSS = """
-*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg)}
 img{max-width:100%;height:auto;display:block}a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
@@ -101,7 +101,7 @@ mark.miss{background:#FFF3B0;color:#6B4E00;padding:0 .25em;border-radius:3px;fon
 .main-nav .sub a{display:block;padding:8px 12px;font-size:15px;text-decoration:none;border-radius:6px;color:var(--ink)}
 .main-nav .sub a:hover{background:var(--soft)}
 .head-phone{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--accent-text)}
-.head-phone small{display:block;font-size:12px;color:var(--muted);line-height:1.2}.head-phone b{font-size:18px;line-height:1.2}
+.head-phone small{display:block;font-size:12px;color:var(--muted);line-height:1.2}.head-phone b{font-size:18px;line-height:1.2;white-space:nowrap}
 .mnav{display:none}
 .mbar{display:none}
 .lead{display:grid;gap:14px}
@@ -158,7 +158,7 @@ section{padding:88px 0}
 .sec-head p{margin:0;color:var(--muted);max-width:440px}
 /* hero */
 .hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center}
 .hero h1{font-size:46px;font-weight:700;margin-bottom:20px}
 .hero h1 em{font-style:normal;color:var(--accent-text)}
 .hero .lede{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:560px}
@@ -168,7 +168,7 @@ section{padding:88px 0}
 .prices small{display:block;font-size:14px;color:var(--muted)}
 .prices b{font-size:22px}.prices span{font-size:15px;color:var(--muted)}
 .cta-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.trust{display:flex;gap:20px;flex-wrap:wrap;margin:28px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.trust{display:flex;gap:8px 20px;flex-wrap:wrap;margin:28px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
 .trust li{display:flex;gap:8px;align-items:center}.trust .ic{width:18px;height:18px;color:#1B7F3B}
 .hero-photo{position:relative;background:var(--soft);border-radius:4px;aspect-ratio:4/4.4;overflow:hidden}
 .hero-photo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent)}
@@ -267,7 +267,7 @@ def page_a():
 <h1>Thành lập công ty, kế toán thuế và <em>văn phòng ảo</em> trọn gói</h1>
 <p class="lede">Báo giá trọn gói trước khi làm, không phát sinh thêm. Chuyên viên soạn hồ sơ, nộp và nhận kết quả thay anh/chị.</p>
 <ul class="prices">
-<li><small>Thành lập công ty</small><b>900.000đ</b> <span>gói A</span></li>
+<li><small>Thành lập công ty, gói A</small><b>900.000đ</b></li>
 <li><small>Văn phòng ảo TP.HCM</small><b>390.000đ</b><span>/tháng</span></li>
 <li><small>Văn phòng ảo Đà Nẵng</small><b>640.000đ</b><span>/tháng</span></li>
 </ul>
@@ -339,8 +339,8 @@ section{padding:96px 0}
 .kicker{font-size:15px;color:var(--accent-text);font-weight:600;margin:0 0 12px}
 /* hero */
 .hero{padding:40px 0 72px}
-.hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.hero h1{font-size:48px;margin-bottom:20px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:44px;margin-bottom:20px}
 .hero .lede{font-size:19px;color:var(--muted);margin:0 0 28px}
 .hero-photo{position:relative}
 .hero-photo img{border-radius:20px 20px 20px 120px;box-shadow:0 24px 48px rgba(58,42,32,.18)}
@@ -361,7 +361,7 @@ section{padding:96px 0}
 .people h2{font-size:38px;margin-bottom:16px}
 .people .intro{color:var(--muted);margin:0 0 32px;max-width:560px}
 .crew{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;list-style:none;margin:0;padding:0}
-.crew li{text-align:center;font-size:13px;color:var(--muted)}
+.crew li{text-align:center;font-size:13px;color:var(--muted)}.crew-note{margin:14px 0 0;font-size:14px}
 .crew .face{aspect-ratio:3/4;background:var(--soft);border-radius:999px 999px 12px 12px;overflow:hidden;position:relative;margin-bottom:8px}
 .crew img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:auto;max-width:none}
 .crew .tall img{width:160%;top:0}
@@ -436,7 +436,7 @@ def page_b():
         menu += f"""<div class="menu-item"><div class="line"><h3><a href="{R}{p['url']}">{e(p['name'])}</a></h3>{val}</div>
 <p>{e(p['what'])}</p><small>{p['note']}</small></div>"""
     steps = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in nd.STEPS)
-    crew = "".join(f'<li><div class="face{" tall" if k.startswith("c7") else ""}"><img src="{IMG}{k}.webp" alt="" loading="lazy"></div>{miss("tên, vai trò")}</li>' for k in ["ctv1", "c7750", "ctv3", "c7788", "ctv2", "c7590"])
+    crew = "".join(f'<li><div class="face{" tall" if k.startswith("c7") else ""}"><img src="{IMG}{k}.webp" alt="Chuyên viên SAIGONICOM" loading="lazy"></div></li>' for k in ["ctv1", "c7750", "ctv3", "c7788", "ctv2", "c7590"])
     q0, q1, q2 = nd.QUOTES
     pics = [("vp-binh-thanh.jpg", "Văn phòng Bình Thạnh", "490A Điện Biên Phủ, Phường Thạnh Mỹ Tây"),
             ("le-tan.jpg", "Quầy lễ tân", miss("chi nhánh nào")),
@@ -450,7 +450,7 @@ def page_b():
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <p class="kicker">Thành lập công ty · Kế toán thuế · Văn phòng ảo</p>
-<h1>Giấy tờ doanh nghiệp, để đội ngũ SAIGONICOM lo cho anh/chị</h1>
+<h1>Đội ngũ SAIGONICOM lo giấy tờ doanh nghiệp cho anh/chị</h1>
 <p class="lede">Tại TP.HCM và Đà Nẵng. Báo giá trọn gói trước khi làm, không phát sinh thêm.</p>
 <ul class="menu-mini"><li><span>Thành lập công ty</span><b>từ 900.000đ</b></li>
 <li><span>Văn phòng ảo TP.HCM</span><b>từ 390.000đ/tháng</b></li>
@@ -458,7 +458,7 @@ def page_b():
 <div class="cta-row"><a class="btn" href="{nd.ZALO}">{icon("chat")}Nhắn Zalo cho chúng tôi</a>
 <a class="link" href="{nd.TEL}">{icon("phone")}Gọi {nd.PHONE}</a></div>
 </div>
-<figure class="hero-photo" style="margin:0"><img src="{IMG}doi-ngu-toan-cong-ty.jpg" alt="Đội ngũ SAIGONICOM, ảnh chụp tháng 12/2026" width="1185" height="789" fetchpriority="high">
+<figure class="hero-photo" style="margin:0"><img src="{IMG}doi-ngu-cat.jpg" alt="Đội ngũ SAIGONICOM, ảnh chụp tháng 12/2026" width="1042" height="624" fetchpriority="high">
 <figcaption class="tag"><b>Đội ngũ SAIGONICOM</b>Ảnh chụp tháng 12/2026</figcaption></figure>
 </div></section>
 
@@ -468,7 +468,7 @@ def page_b():
 <div><p class="kicker">Người làm hồ sơ cho anh/chị</p>
 <h2>Anh/chị nói chuyện với người thật, không phải tổng đài</h2>
 <p class="intro">Chuyên viên tư vấn, kế toán và pháp lý theo sát từng hồ sơ, từ lúc báo giá đến khi bàn giao giấy tờ.</p>
-<ul class="crew">{crew}</ul></div>
+<ul class="crew">{crew}</ul><p class="crew-note">{miss("tên và vai trò từng người, nếu muốn ghi dưới ảnh")}</p></div>
 </div></section>
 
 <section class="menu-sec"><div class="wrap">

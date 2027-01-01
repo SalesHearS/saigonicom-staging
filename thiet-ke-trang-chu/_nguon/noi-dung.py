@@ -70,7 +70,7 @@ TOP_LINKS = [("Giới thiệu", "gioi-thieu/"), ("Tin tức", "tin-tuc/"), ("Tuy
 PRICES = [
   dict(icon="building", name="Thành lập công ty", url="thanh-lap-cong-ty/",
        what="Giấy phép kinh doanh, mã số thuế, bố cáo, con dấu. Từ 3 ngày làm việc.",
-       price="900.000đ", unit="gói A", note="giá gốc 1.800.000đ, chưa VAT"),
+       price="900.000đ", unit=" (gói A)", note="giá gốc 1.800.000đ, chưa VAT"),
   dict(icon="pin", name="Văn phòng ảo TP.HCM", url="cho-thue-van-phong-gia-re/cho-thue-van-phong-ao-gia-re/",
        what="Địa chỉ đặt trụ sở tại 5 quận, lễ tân nhận thư, phòng họp theo giờ.",
        price="390.000đ", unit="/tháng", note="khoảng 13.000đ/ngày, thanh toán theo năm, chưa VAT"),
