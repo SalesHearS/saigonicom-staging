@@ -79,13 +79,15 @@ PRICES = [
        price="640.000đ", unit="/tháng", note="giá niêm yết 800.000đ/tháng, chưa VAT"),
   dict(icon="calc", name="Kế toán, khai báo thuế", url="ke-toan-va-khai-bao-thue/",
        what="Kê khai thuế tháng, quý, báo cáo tài chính và quyết toán năm.",
-       price=None, unit="", note="Báo giá theo số hóa đơn và loại hình, gửi trước khi ký"),
+       price=None, unit="", note="Báo giá theo số hóa đơn và loại hình, gửi trước khi ký",
+       hint="giá từ; web hiện ghi báo cáo tài chính, quyết toán năm từ 300.000đ"),
   dict(icon="file", name="Thay đổi giấy phép kinh doanh", url="thay-doi-giay-phep-kinh-doanh/",
        what="Đổi địa chỉ, tên, vốn, người đại diện, ngành nghề.",
-       price=None, unit="", note="Báo giá trước khi làm"),
+       price=None, unit="", note="Báo giá trước khi làm", hint="giá từ; web hiện chưa ghi phí dịch vụ"),
   dict(icon="stamp", name="Con dấu, hóa đơn điện tử, chữ ký số", url="dich-vu-ho-tro-doanh-nghiep/",
        what="Khắc dấu, đăng ký hóa đơn điện tử, chữ ký số, khai thuế ban đầu.",
-       price=None, unit="", note="Báo giá trước khi làm"),
+       price=None, unit="", note="Báo giá trước khi làm",
+       hint="giá từ; web hiện ghi khai thuế ban đầu 1.000.000đ"),
 ]
 
 # Quy trinh de xuat (anh can xac nhan): bo buoc khao sat tan noi bat buoc.

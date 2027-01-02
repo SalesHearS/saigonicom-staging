@@ -50,7 +50,7 @@ def sticky_bar():
 def price_value(p):
     if p["price"]:
         return f'<span class="from">từ</span> <b>{p["price"]}</b><span class="unit">{p["unit"]}</span>'
-    return miss("giá từ")
+    return miss(p.get("hint", "giá từ"))
 
 def lead_form(btn_cls):
     opts = "".join(f"<option>{e(p['name'])}</option>" for p in nd.PRICES)
@@ -276,8 +276,8 @@ def page_a():
 <a class="link" href="{nd.TEL}">{icon("phone")}Gọi {nd.PHONE}</a></div>
 <ul class="trust"><li>{icon("check")}Tư vấn miễn phí</li><li>{icon("check")}6 văn phòng tại TP.HCM và Đà Nẵng</li><li>{icon("check")}MST 0316898615</li></ul>
 </div>
-<figure class="hero-photo"><img src="{IMG}nguyet.webp" alt="Chị Nguyệt, SAIGONICOM" width="700" height="1158" fetchpriority="high">
-<figcaption><b>Chị Nguyệt</b>{miss("chức danh")}</figcaption></figure>
+<figure class="hero-photo"><img src="{IMG}nguyet.webp" alt="Đoàn Thị Ánh Nguyệt, Giám đốc SAIGONICOM" width="700" height="1158" fetchpriority="high">
+<figcaption><b>Đoàn Thị Ánh Nguyệt</b>Giám đốc SAIGONICOM</figcaption></figure>
 </div></section>
 
 <section id="bang-gia"><div class="wrap">
@@ -435,7 +435,7 @@ section{padding:96px 0}
 def page_b():
     menu = ""
     for p in nd.PRICES:
-        val = f'<span class="p">từ <b>{p["price"]}</b>{p["unit"]}</span>' if p["price"] else f'<span class="p">{miss("giá từ")}</span>'
+        val = f'<span class="p">từ <b>{p["price"]}</b>{p["unit"]}</span>' if p["price"] else f'<span class="p">{miss(p.get("hint", "giá từ"))}</span>'
         menu += f"""<div class="menu-item"><div class="line"><h3><a href="{R}{p['url']}">{e(p['name'])}</a></h3>{val}</div>
 <p>{e(p['what'])}</p><small>{p['note']}</small></div>"""
     steps = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in nd.STEPS)
@@ -466,8 +466,8 @@ def page_b():
 </div></section>
 
 <section class="people"><div class="wrap people-grid">
-<figure class="lead-person" style="margin:0"><div class="arch"><img src="{IMG}nguyet.webp" alt="Chị Nguyệt, SAIGONICOM" loading="lazy"></div>
-<p><b>Chị Nguyệt</b> · {miss("chức danh")}<br>Zalo, hotline {nd.PHONE}</p></figure>
+<figure class="lead-person" style="margin:0"><div class="arch"><img src="{IMG}nguyet.webp" alt="Đoàn Thị Ánh Nguyệt, Giám đốc SAIGONICOM" loading="lazy"></div>
+<p><b>Đoàn Thị Ánh Nguyệt</b> · Giám đốc<br>Zalo, hotline {nd.PHONE}</p></figure>
 <div><p class="kicker">Người làm hồ sơ cho anh/chị</p>
 <h2>Anh/chị nói chuyện với người thật, không phải tổng đài</h2>
 <p class="intro">Chuyên viên tư vấn, kế toán và pháp lý theo sát từng hồ sơ, từ lúc báo giá đến khi bàn giao giấy tờ.</p>
