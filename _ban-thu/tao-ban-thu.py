@@ -72,7 +72,7 @@ open(lt, "w", encoding="utf-8").write(js2)
 
 sf = os.path.join(dst, "assets", "static-forms.js")
 js = open(sf, encoding="utf-8").read()
-anchor = '    if (typeof window.saigonicomTrackLead === "function") window.saigonicomTrackLead("form_submit");'
+anchor = '    if (cfg.formEndpoint) {'
 assert anchor in js
 js = js.replace(anchor, '    if (cfg.banThu) {\n'
     '      showMessage(form, "Đây là BẢN THỬ: form hợp lệ nhưng không gửi đi đâu (không vào Google Sheet, không mở email).", true);\n'

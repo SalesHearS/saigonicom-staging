@@ -10,12 +10,25 @@ nd = importlib.util.module_from_spec(spec); spec.loader.exec_module(nd)
 from html import escape as e
 
 ROOT = sys.argv[1]
+LIVE = "--web-that" in sys.argv[2:]   # ban cho web chinh (repo saigonicom-clone)
 PATH = "cho-thue-van-phong-gia-re/cho-thue-van-phong-ao-gia-re/van-phong-ao-da-nang/"
 URL = "https://saigonicom.vn/" + PATH
 R = "../../../"
-IMG = R + "thiet-ke-trang-chu/anh/"
-DN = IMG + "dn/"
-FONTS = R + "thiet-ke-trang-chu/fonts/fonts.css"
+if LIVE:
+    IMG = R + "wp-content/uploads/2027/01/van-phong-ao-da-nang/"
+    DN = IMG
+    FONTS = R + "assets/fonts/be-vietnam-pro/be-vietnam-pro.css"
+else:
+    IMG = R + "thiet-ke-trang-chu/anh/"
+    DN = IMG + "dn/"
+    FONTS = R + "thiet-ke-trang-chu/fonts/fonts.css"
+GTM_HEAD = """<!-- Google Tag Manager GTM-TJK7LSLV (RIKY) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TJK7LSLV');</script>
+<!-- End Google Tag Manager -->
+""" if LIVE else ""
+GTM_BODY = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJK7LSLV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n' if LIVE else ""
+ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" if LIVE else "noindex, nofollow"
+NOTE = "" if LIVE else '<div class="preview-note">Bản thử, chưa phải web chính. Form không gửi đi đâu.</div>\n'
 
 nd.ICONS["x"] = '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'
 nd.ICONS["mail"] = '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/>'
@@ -290,9 +303,10 @@ def page():
     needs = "".join(f"<option>{e(n)}</option>" for n in NEEDS)
     nav = "".join(f'<li><a href="{R}{u}">{t}</a></li>' for t, u in NAV)
     return f"""<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="vi"><head>
+{GTM_HEAD}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="{ROBOTS}">
 <title>{e(TITLE)}</title>
 <meta name="description" content="{e(DESC)}">
 <link rel="canonical" href="{URL}">
@@ -309,8 +323,7 @@ def page():
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(SCHEMA, ensure_ascii=False)}</script>
 </head><body>
-<div class="preview-note">Bản thử, chưa phải web chính. Form không gửi đi đâu.</div>
-<header class="head"><div class="wrap head-row">
+{GTM_BODY}{NOTE}<header class="head"><div class="wrap head-row">
 <a class="logo" href="{R}"><img src="{R}wp-content/uploads/2026/12/logo-saigonicom.svg" alt="SAIGONICOM" width="180" height="50"></a>
 <ul class="nav">{nav}</ul>
 <a class="head-phone" href="{nd.TEL}">{icon("phone")}{nd.PHONE}</a>
